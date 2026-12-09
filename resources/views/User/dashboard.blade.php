@@ -29,7 +29,7 @@
       var wrap = document.getElementById('categoryChips');
       var all = '<button type="button" class="chip' + (active === '' ? ' is-active' : '') + '" data-cat="">' + App.esc(App.t('common.allCategories')) + '</button>';
       wrap.innerHTML = all + categories.map(function (c) {
-        return '<button type="button" class="chip' + (active === c.name ? ' is-active' : '') + '" data-cat="' + App.esc(c.name) + '">' + App.esc(c.name) + '</button>';
+                return '<button type="button" class="chip' + (active === String(c.id) ? ' is-active' : '') + '" data-cat="' + App.esc(c.id) + '">' + App.esc(c.name) + '</button>';
       }).join('');
     }
 
@@ -43,8 +43,8 @@
     }
 
     function loadBooks() {
-      // API: books.search (query: q, category)
-      App.request('books.search', { query: { q: document.getElementById('bookSearch').value.trim(), category: active } })
+      // API: books.search (query: q, category_id)
+      App.request('books.search', { query: { search: document.getElementById('bookSearch').value.trim(), category_id: active } })
         .then(function (res) { books = App.rows(res); renderBooks(); });
     }
 

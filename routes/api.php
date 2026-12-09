@@ -21,7 +21,7 @@ Route::post('/logout', [AuthController::class, 'logout'])
 Route::apiResource('books', BookController::class)
     ->only(['index', 'show']);
 
-// Public Categories Routes
+// Public Categories Routes 
 Route::apiResource('categories', CategoryController::class)
     ->only(['index', 'show']);
 

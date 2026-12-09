@@ -210,7 +210,7 @@
       '<div class="book-info">' +
       '<a class="book-title" href="' + href + '">' + esc(b.name) + '</a>' +
       '<span class="book-meta">' + esc(b.author) + '</span>' +
-      '<span class="badge badge-primary" style="align-self:flex-start">' + esc(b.category) + '</span>' +
+      ((b.category && b.category.name) ? '<span class="badge badge-primary" style="align-self:flex-start">' + esc(b.category.name) + '</span>' : '') +
       '<div class="book-foot"><span class="price">' + esc(money(b.price)) + '</span>' +
       (out ? '<span class="badge badge-danger">' + esc(t('book.outOfStock')) + '</span>'
         : '<span class="badge badge-success">' + esc(t('book.available', { n: b.quantity })) + '</span>') +

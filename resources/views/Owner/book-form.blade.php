@@ -26,9 +26,10 @@
       </div>
       <div class="form-group">
         <label class="label" for="fCategory" data-i18n="book.category"></label>
-        {{-- Options come from categories.list. The datalist also lets the owner type a new category. --}}
-        <input class="input" id="fCategory" name="category" list="categoryList" required>
-        <datalist id="categoryList"></datalist>
+                {{-- Options come from categories.list. The backend expects category_id (a number). --}}
+        <select class="select" id="fCategory" name="category_id" required>
+          <option value="">-</option>
+        </select>
       </div>
       <div class="form-group">
         <label class="label" for="fAuthor" data-i18n="book.author"></label>
@@ -66,26 +67,30 @@
     var form = document.getElementById('bookForm');
     var err  = document.getElementById('formError');
 
-    // API: categories.list -> fills the suggestions list
+    // API: categories.list -> fills the category dropdown (value = id, text = name)
     App.request('categories.list').then(function (res) {
-      var dl = document.getElementById('categoryList');
-      App.rows(res).forEach(function (c) { var o = document.createElement('option'); o.value = c.name; dl.appendChild(o); });
-    });
-
-    // Edit mode: prefill. API: books.show (path {id})
-    if (bookId) {
-      App.request('books.show', { params: { id: bookId } }).then(function (res) {
-        var b = App.one(res); if (!b) return;
-        ['name', 'category', 'author', 'quantity', 'price', 'description'].forEach(function (k) { if (b[k] != null) form.elements[k].value = b[k]; });
+      var sel = document.getElementById('fCategory');
+      App.rows(res).forEach(function (c) {
+        var o = document.createElement('option'); o.value = c.id; o.textContent = c.name; sel.appendChild(o);
       });
-    }
+
+      // Edit mode: prefill AFTER the dropdown has its options. API: books.show (path {id})
+      if (bookId) {
+        App.request('books.show', { params: { id: bookId } }).then(function (res) {
+          var b = App.one(res); if (!b) return;
+          ['name', 'category_id', 'author', 'quantity', 'price', 'description'].forEach(function (k) {
+            if (b[k] != null) form.elements[k].value = b[k];
+          });
+        });
+      }
+    });
 
     form.addEventListener('submit', function (e) {
       e.preventDefault(); err.textContent = '';
       var data = {};
-      ['name', 'category', 'author', 'quantity', 'price', 'description'].forEach(function (k) { data[k] = form.elements[k].value.trim(); });
-      if (!data.name || !data.category || !data.author || data.quantity === '' || data.price === '') { err.textContent = App.t('form.required'); return; }
-      data.quantity = Number(data.quantity); data.price = Number(data.price);
+            ['name', 'category_id', 'author', 'quantity', 'price', 'description'].forEach(function (k) { data[k] = form.elements[k].value.trim(); });
+      if (!data.name || !data.category_id || !data.author || data.quantity === '' || data.price === '') { err.textContent = App.t('form.required'); return; }
+      data.category_id = Number(data.category_id); data.quantity = Number(data.quantity); data.price = Number(data.price);
 
       // API: owner.books.create (add)  /  owner.books.update (edit, path {id})
       var req = bookId ? App.request('owner.books.update', { params: { id: bookId }, body: data })

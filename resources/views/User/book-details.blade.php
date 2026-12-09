@@ -36,7 +36,7 @@
       box.innerHTML =
         '<div class="book-cover">' + cover + '</div>' +
         '<div>' +
-          '<span class="badge badge-primary">' + App.esc(book.category) + '</span>' +
+          ((book.category && book.category.name) ? '<span class="badge badge-primary">' + App.esc(book.category.name) + '</span>' : '') +
           '<h2 style="margin-top:10px">' + App.esc(book.name) + '</h2>' +
           '<p class="muted">' + App.esc(book.author) + '</p>' +
           '<dl class="details-meta">' +

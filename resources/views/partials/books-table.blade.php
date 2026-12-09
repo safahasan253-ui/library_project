@@ -46,7 +46,7 @@
       body.innerHTML = books.map(function (b) {
         return '<tr>' +
           '<td><strong>' + App.esc(b.name) + '</strong><span class="cell-sub">' + App.esc((b.description || '').slice(0, 70)) + '</span></td>' +
-          '<td><span class="badge badge-primary">' + App.esc(b.category) + '</span></td>' +
+          '<td><span class="badge badge-primary">' + App.esc(b.category && b.category.name) + '</span></td>' +
           '<td>' + App.esc(b.author) + '</td>' +
           '<td>' + (Number(b.quantity) > 0 ? App.esc(b.quantity) : '<span class="badge badge-danger">' + App.esc(App.t('book.outOfStock')) + '</span>') + '</td>' +
           '<td>' + App.esc(App.money(b.price)) + '</td>' +
@@ -56,10 +56,10 @@
     }
 
     function loadBooks() {
-      // API: books.search  (query: q, category)
+      // API: books.search  (query: q, category_id)
       App.request('books.search', { query: {
-        q: document.getElementById('bookSearch').value.trim(),
-        category: document.getElementById('bookCategory').value
+        search: document.getElementById('bookSearch').value.trim(),
+        category_id: document.getElementById('bookCategory').value
       } }).then(function (res) { books = App.rows(res); render(); });
     }
 
@@ -68,7 +68,7 @@
       App.request('categories.list').then(function (res) {
         var sel = document.getElementById('bookCategory');
         App.rows(res).forEach(function (c) {
-          var o = document.createElement('option'); o.value = c.name; o.textContent = c.name; sel.appendChild(o);
+          var o = document.createElement('option'); o.value = c.id; o.textContent = c.name; sel.appendChild(o);
         });
       });
     }

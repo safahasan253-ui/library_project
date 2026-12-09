@@ -65,10 +65,12 @@
         btn.disabled = false;
         var data = App.one(res);
         if (!data || !data.token) return;          // endpoint missing or request failed (toast already shown)
+        var role = data.user && data.user.role;
+        if (role === 'borrower') role = 'user';     // backend says "borrower", dashboard says "user"
 
         App.storage.set(App.storage.KEY.token, data.token);
-        App.storage.set(App.storage.KEY.role, data.role);
-        var target = window.APP_ROUTES.dashboards[data.role];
+        App.storage.set(App.storage.KEY.role, role);
+        var target = window.APP_ROUTES.dashboards[role];
         if (!target) { err.textContent = App.t('auth.unknownRole'); return; }
         window.location.href = target;
       });
