@@ -1,5 +1,5 @@
 {{-- ==========================================================================
-     Reports panel (shared by admin / Owner / User reports pages).
+     Reports panel (shared by the Owner and User reports pages).
      Two reports over a date range:
        1. Number of borrowed books per period
        2. Number of orders per period

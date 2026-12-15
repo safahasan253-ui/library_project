@@ -3,7 +3,7 @@
        $listKey     endpoint key that lists orders   (e.g. 'owner.orders.list')
        $mode        'owner'  -> can change order status AND payment status
                     'user'   -> can change order status only
-                    'admin'  -> read only
+                    (any other value: read-only, no dropdowns)
        $limit       optional, show only the first N rows (dashboard widgets)
      ========================================================================== --}}
 @php $limit = $limit ?? null; @endphp
@@ -55,7 +55,7 @@
     function render() {
       var body = document.getElementById('ordersBody');
       var list = limit ? orders.slice(0, limit) : orders;
-      if (!list.length) { body.innerHTML = App.emptyRow(cols, 'receipt_long'); return; }
+      App.tableEmpty(body, !list.length, 'receipt_long'); if (!list.length) { body.innerHTML = ''; return; }
       body.innerHTML = list.map(function (o) {
         var canStatus  = mode === 'owner' || mode === 'user';
         var canPayment = mode === 'owner';

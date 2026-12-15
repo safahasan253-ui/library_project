@@ -14,12 +14,12 @@ window.I18N = {
     'app.name': 'Book Lending',
 
     /* roles */
-    'role.admin': 'Admin', 'role.owner': 'Library owner', 'role.user': 'Borrower',
+    'role.owner': 'Owner', 'role.user': 'Borrower',
 
     /* navigation */
-    'nav.dashboard': 'Dashboard', 'nav.users': 'Users', 'nav.owners': 'Library owners',
+    'nav.dashboard': 'Dashboard', 'nav.users': 'Users',
     'nav.books': 'Books', 'nav.orders': 'Orders', 'nav.reports': 'Reports',
-    'nav.myBooks': 'My books', 'nav.addBook': 'Add a book',
+    'nav.addBook': 'Add a book',
     'nav.browse': 'Browse books', 'nav.newOrder': 'New order', 'nav.myOrders': 'My orders',
     'nav.favorites': 'Favorites', 'nav.logout': 'Sign out', 'nav.notifications': 'Notifications',
 
@@ -33,7 +33,7 @@ window.I18N = {
     'auth.noAccountHint': 'No account yet? Create one from the mobile app first.',
 
     /* common */
-    'common.language': 'Language', 'common.theme': 'Light / dark theme', 'common.menu': 'Menu',
+    'common.language': 'Language', 'common.theme': 'Light / dark theme', 'common.menu': 'Menu', 'common.collapseMenu': 'Collapse / expand menu',
     'common.actions': 'Actions', 'common.name': 'Name', 'common.phone': 'Phone', 'common.status': 'Status',
     'common.save': 'Save', 'common.cancel': 'Cancel', 'common.edit': 'Edit', 'common.remove': 'Remove',
     'common.back': 'Back', 'common.viewAll': 'View all', 'common.loading': 'Loading...',
@@ -77,20 +77,16 @@ window.I18N = {
     /* reports */
     'reports.from': 'From', 'reports.to': 'To', 'reports.apply': 'Apply',
     'reports.borrowedTitle': 'Borrowed books', 'reports.ordersTitle': 'Orders',
-    'reports.subAdmin': 'Borrowed books and orders across the whole platform.',
-    'reports.subOwner': 'Borrowed books and orders for your library.',
+    'reports.subOwner': 'Borrowed books and orders across the whole app.',
     'reports.subUser': 'Your borrowed books and orders.',
 
-    /* admin */
-    'admin.dashTitle': 'Platform overview', 'admin.dashSub': 'A snapshot of users, libraries and orders.',
-    'admin.statUsers': 'Borrowers', 'admin.statOwners': 'Library owners', 'admin.statBooks': 'Books', 'admin.statOrders': 'Orders',
-    'admin.recentOrders': 'Recent orders', 'admin.searchPeople': 'Search by name or phone',
-    'admin.joined': 'Joined', 'admin.library': 'Library', 'admin.booksCount': '{n} books',
+    /* users page */
+    'users.search': 'Search by name or phone', 'users.joined': 'Joined',
 
     /* owner */
-    'owner.dashTitle': 'Library dashboard', 'owner.dashSub': 'Manage your books and incoming orders.',
-    'owner.statBooks': 'Books', 'owner.statPending': 'Pending orders', 'owner.statLoans': 'Active loans', 'owner.statUnpaid': 'Unpaid orders',
-    'owner.booksSub': 'Search, review and edit the books in your library.',
+    'owner.dashTitle': 'Dashboard', 'owner.dashSub': 'Manage books, orders, users and reports in one place.',
+    'owner.statUsers': 'Borrowers', 'owner.recentOrders': 'Recent orders', 'owner.statBooks': 'Books', 'owner.statPending': 'Pending orders', 'owner.statLoans': 'Active loans', 'owner.statUnpaid': 'Unpaid orders',
+    'owner.booksSub': 'Search, review and edit all the books.',
     'owner.editBook': 'Edit book',
     'owner.ordersSub': 'Update the delivery status and payment status of each order.',
     'owner.stockNote': 'When an order is marked as "Sent", the stock of its books is reduced automatically.',
@@ -111,11 +107,11 @@ window.I18N = {
   ar: {
     'app.name': 'استعارة الكتب',
 
-    'role.admin': 'مدير النظام', 'role.owner': 'صاحب المكتبة', 'role.user': 'مستعير',
+    'role.owner': 'المالك', 'role.user': 'مستعير',
 
-    'nav.dashboard': 'لوحة التحكم', 'nav.users': 'المستخدمون', 'nav.owners': 'أصحاب المكتبات',
+    'nav.dashboard': 'لوحة التحكم', 'nav.users': 'المستخدمون',
     'nav.books': 'الكتب', 'nav.orders': 'الطلبات', 'nav.reports': 'التقارير',
-    'nav.myBooks': 'كتبي', 'nav.addBook': 'إضافة كتاب',
+    'nav.addBook': 'إضافة كتاب',
     'nav.browse': 'تصفّح الكتب', 'nav.newOrder': 'طلب جديد', 'nav.myOrders': 'طلباتي',
     'nav.favorites': 'المفضلة', 'nav.logout': 'تسجيل الخروج', 'nav.notifications': 'الإشعارات',
 
@@ -127,7 +123,7 @@ window.I18N = {
     'auth.unknownRole': 'لا يمكن لهذا الحساب فتح لوحة التحكم.',
     'auth.noAccountHint': 'ليس لديك حساب؟ أنشئ حسابًا من تطبيق الموبايل أولًا.',
 
-    'common.language': 'اللغة', 'common.theme': 'الوضع الفاتح / الداكن', 'common.menu': 'القائمة',
+    'common.language': 'اللغة', 'common.theme': 'الوضع الفاتح / الداكن', 'common.menu': 'القائمة', 'common.collapseMenu': 'طي / توسيع القائمة',
     'common.actions': 'الإجراءات', 'common.name': 'الاسم', 'common.phone': 'الهاتف', 'common.status': 'الحالة',
     'common.save': 'حفظ', 'common.cancel': 'إلغاء', 'common.edit': 'تعديل', 'common.remove': 'حذف',
     'common.back': 'رجوع', 'common.viewAll': 'عرض الكل', 'common.loading': 'جارٍ التحميل...',
@@ -166,18 +162,14 @@ window.I18N = {
 
     'reports.from': 'من', 'reports.to': 'إلى', 'reports.apply': 'تطبيق',
     'reports.borrowedTitle': 'الكتب المستعارة', 'reports.ordersTitle': 'الطلبات',
-    'reports.subAdmin': 'الكتب المستعارة والطلبات على مستوى المنصة كلها.',
-    'reports.subOwner': 'الكتب المستعارة والطلبات الخاصة بمكتبتك.',
+    'reports.subOwner': 'الكتب المستعارة والطلبات في التطبيق كله.',
     'reports.subUser': 'كتبك المستعارة وطلباتك.',
 
-    'admin.dashTitle': 'نظرة عامة على المنصة', 'admin.dashSub': 'ملخص عن المستخدمين والمكتبات والطلبات.',
-    'admin.statUsers': 'المستعيرون', 'admin.statOwners': 'أصحاب المكتبات', 'admin.statBooks': 'الكتب', 'admin.statOrders': 'الطلبات',
-    'admin.recentOrders': 'أحدث الطلبات', 'admin.searchPeople': 'ابحث بالاسم أو رقم الهاتف',
-    'admin.joined': 'تاريخ الانضمام', 'admin.library': 'المكتبة', 'admin.booksCount': '{n} كتاب',
+    'users.search': 'ابحث بالاسم أو رقم الهاتف', 'users.joined': 'تاريخ الانضمام',
 
-    'owner.dashTitle': 'لوحة المكتبة', 'owner.dashSub': 'أدر كتبك والطلبات الواردة.',
-    'owner.statBooks': 'الكتب', 'owner.statPending': 'طلبات قيد الانتظار', 'owner.statLoans': 'إعارات حالية', 'owner.statUnpaid': 'طلبات غير مدفوعة',
-    'owner.booksSub': 'ابحث في كتب مكتبتك وراجعها وعدّلها.',
+    'owner.dashTitle': 'لوحة التحكم', 'owner.dashSub': 'أدر الكتب والطلبات والمستخدمين والتقارير من مكان واحد.',
+    'owner.statUsers': 'المستعيرون', 'owner.recentOrders': 'أحدث الطلبات', 'owner.statBooks': 'الكتب', 'owner.statPending': 'طلبات قيد الانتظار', 'owner.statLoans': 'إعارات حالية', 'owner.statUnpaid': 'طلبات غير مدفوعة',
+    'owner.booksSub': 'ابحث في كل الكتب وراجعها وعدّلها.',
     'owner.editBook': 'تعديل الكتاب',
     'owner.ordersSub': 'حدّث حالة التوصيل وحالة الدفع لكل طلب.',
     'owner.stockNote': 'عند تغيير حالة الطلب إلى «تم الإرسال» تُخفَّض كميات كتبه تلقائيًا.',

@@ -1,5 +1,5 @@
 {{-- ==========================================================================
-     Searchable books table (Owner "my books" + admin "all books").
+     Searchable books table (Owner "Books" page).
      Params:  $editable (bool) show an Edit button (owner only)
      API: categories.list, books.search
      ========================================================================== --}}
@@ -38,11 +38,11 @@
     var editUrl  = @json($editable ? route('owner.books.edit', ['id' => '__ID__']) : '');
     var books = [];
     var cols = editable ? 6 : 5;
-    var timer;
+    var timer, seq = 0;   // seq: ignore answers that arrive after a newer search
 
     function render() {
       var body = document.getElementById('booksBody');
-      if (!books.length) { body.innerHTML = App.emptyRow(cols, 'menu_book'); return; }
+      App.tableEmpty(body, !books.length, 'menu_book'); if (!books.length) { body.innerHTML = ''; return; }
       body.innerHTML = books.map(function (b) {
         return '<tr>' +
           '<td><strong>' + App.esc(b.name) + '</strong><span class="cell-sub">' + App.esc((b.description || '').slice(0, 70)) + '</span></td>' +
@@ -56,11 +56,12 @@
     }
 
     function loadBooks() {
-      // API: books.search  (query: q, category_id)
+      var mine = ++seq;
+      // API: books.search  (query: search, category_id)
       App.request('books.search', { query: {
         search: document.getElementById('bookSearch').value.trim(),
         category_id: document.getElementById('bookCategory').value
-      } }).then(function (res) { books = App.rows(res); render(); });
+      } }).then(function (res) { if (mine !== seq) return; books = App.rows(res); render(); });
     }
 
     function loadCategories() {

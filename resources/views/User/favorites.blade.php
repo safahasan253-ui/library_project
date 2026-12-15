@@ -22,7 +22,7 @@
       App.translateDom(grid);
     }
 
-       // API: user.favorites.list  (GET /api/favorites)
+    // API: user.favorites.list  (GET /api/favorites)
     // Backend returns [ { id, book_id, book: {...} } ]. The card needs the book,
     // and removing needs the favorite's own id, so keep it on the book as favorite_id.
     App.request('user.favorites.list').then(function (res) {

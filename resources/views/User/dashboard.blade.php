@@ -22,14 +22,14 @@
 @push('scripts')
 <script>
   (function () {
-    var books = [], categories = [], active = '', timer;
+    var books = [], categories = [], active = '', timer, seq = 0;   // seq: ignore answers that arrive after a newer search
     var grid = document.getElementById('bookGrid');
 
     function renderChips() {
       var wrap = document.getElementById('categoryChips');
       var all = '<button type="button" class="chip' + (active === '' ? ' is-active' : '') + '" data-cat="">' + App.esc(App.t('common.allCategories')) + '</button>';
       wrap.innerHTML = all + categories.map(function (c) {
-                return '<button type="button" class="chip' + (active === String(c.id) ? ' is-active' : '') + '" data-cat="' + App.esc(c.id) + '">' + App.esc(c.name) + '</button>';
+        return '<button type="button" class="chip' + (active === String(c.id) ? ' is-active' : '') + '" data-cat="' + App.esc(c.id) + '">' + App.esc(c.name) + '</button>';
       }).join('');
     }
 
@@ -43,9 +43,10 @@
     }
 
     function loadBooks() {
-      // API: books.search (query: q, category_id)
+      var mine = ++seq;
+      // API: books.search (query: search, category_id)
       App.request('books.search', { query: { search: document.getElementById('bookSearch').value.trim(), category_id: active } })
-        .then(function (res) { books = App.rows(res); renderBooks(); });
+        .then(function (res) { if (mine !== seq) return; books = App.rows(res); renderBooks(); });
     }
 
     // API: categories.list

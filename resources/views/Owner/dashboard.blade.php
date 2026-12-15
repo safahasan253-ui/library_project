@@ -1,4 +1,4 @@
-{{-- OWNER > Dashboard. API: owner.stats, owner.orders.list --}}
+{{-- OWNER > Dashboard. API: owner.stats (total_users, total_books, pending_orders, active_loans, unpaid_orders), owner.orders.list --}}
 @extends('layouts.app', ['role' => 'owner'])
 @section('title_key', 'nav.dashboard')
 
@@ -14,6 +14,8 @@
 </div>
 
 <div class="grid grid-stats">
+  <div class="card stat"><div class="stat-icon"><span class="material-symbols-outlined">group</span></div>
+    <div><div class="stat-value" data-stat="total_users">-</div><div class="stat-label" data-i18n="owner.statUsers"></div></div></div>
   <div class="card stat"><div class="stat-icon"><span class="material-symbols-outlined">menu_book</span></div>
     <div><div class="stat-value" data-stat="total_books">-</div><div class="stat-label" data-i18n="owner.statBooks"></div></div></div>
   <div class="card stat"><div class="stat-icon is-warning"><span class="material-symbols-outlined">pending_actions</span></div>
@@ -24,7 +26,7 @@
     <div><div class="stat-value" data-stat="unpaid_orders">-</div><div class="stat-label" data-i18n="owner.statUnpaid"></div></div></div>
 </div>
 
-<div class="card-header" style="padding-inline:0"><h3 data-i18n="admin.recentOrders"></h3>
+<div class="card-header" style="padding-inline:0"><h3 data-i18n="owner.recentOrders"></h3>
   <a class="btn btn-ghost btn-sm" href="{{ route('owner.orders') }}"><span data-i18n="common.viewAll"></span><span class="material-symbols-outlined icon-sm icon-flip">arrow_forward</span></a>
 </div>
 @include('partials.orders-table', ['listKey' => 'owner.orders.list', 'mode' => 'owner', 'limit' => 5])
@@ -32,7 +34,7 @@
 
 @push('scripts')
 <script>
-  // API: owner.stats -> { total_books, pending_orders, active_loans, unpaid_orders }
+  // API: owner.stats -> { total_users, total_books, pending_orders, active_loans, unpaid_orders }
   App.request('owner.stats').then(function (res) {
     var s = App.one(res); if (!s) return;
     App.qsa('[data-stat]').forEach(function (el) { var v = s[el.getAttribute('data-stat')]; if (v != null) el.textContent = v; });

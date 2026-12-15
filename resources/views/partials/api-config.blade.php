@@ -30,7 +30,7 @@
       /* ---------------- Authentication ---------------- */
       auth: {
         // body: { phone, password }
-        // response: { token, role: 'admin' | 'owner' | 'user', user: { name } }
+        // response: { data: { token, user: { name, role: 'owner' | 'borrower' } } }  ('borrower' is mapped to 'user' in Authentication.blade.php)
         login:  { method: 'POST', url: 'api/login' },   // TODO assign
         logout: { method: 'POST', url: 'api/logout' },   // TODO assign
       },
@@ -41,7 +41,7 @@
         list: { method: 'GET', url: 'api/categories' },      // TODO assign
       },
       books: {
-        // query: { q, category }   response: [ { id, name, category, author, quantity, price, description, cover_url?, is_favorite? } ]
+        // query: { search, category_id }   response: [ { id, name, category: { id, name }, category_id, author, quantity, price, description, cover_url?, is_favorite? } ]
         search: { method: 'GET', url: 'api/books' },    // TODO assign
         // path: {id}               response: one book object
         show:   { method: 'GET', url: 'api/books/{id}' },    // TODO assign
@@ -68,7 +68,7 @@
           list:   { method: 'GET',    url: 'api/favorites' },   // TODO assign
           // body: { book_id }
           add:    { method: 'POST',   url: 'api/favorites' },   // TODO assign
-          // path: {id} = book id
+          // path: {id} = FAVORITE id (the id of the favorites row, not the book id)
           remove: { method: 'DELETE', url: 'api/favorites/{id}' },   // TODO assign
         },
         // query: { from, to }
@@ -76,15 +76,23 @@
         reports: { method: 'GET', url: 'api/reports' },        // TODO assign
       },
 
-      /* ---------------- Library owner (Owner) ---------------- */
+      /* ---------------- Owner (the single app owner; also manages users) ---------------- */
       owner: {
-        // response: { total_books, pending_orders, active_loans, unpaid_orders }
-        stats: { method: 'GET', url: 'api/stats' },          // TODO assign
+        // response: { total_users, total_books, pending_orders, active_loans, unpaid_orders }
+        stats: { method: 'GET', url: 'api/owner/stats' },          // TODO assign
         books: {
-          // body: { name, category, author, quantity, price, description }
-          create: { method: 'POST', url: 'api/books' },      // TODO assign
+          // body: { name, category_id, author, quantity, price, description }
+          create: { method: 'POST', url: 'api/books' },
           // path: {id}   body: same as create
-          update: { method: 'PUT',  url: 'api/books/{id}' },      // TODO assign
+          update: { method: 'PUT',  url: 'api/books/{id}' },
+        },
+        users: {
+          // query: { search }   response: [ { id, name, phone, active, created_at } ]
+          // The backend does not have these routes yet. Left empty on purpose: the Users page then shows
+          // a "not assigned yet" message. Suggested routes: GET /api/users and PATCH /api/users/{id}.
+          list:   { method: 'GET',   url: '' },                  // TODO assign
+          // path: {id}   body: { active: true | false }
+          toggle: { method: 'PATCH', url: '' },                  // TODO assign
         },
         orders: {
           // query: { status }
@@ -98,31 +106,10 @@
           updatePayment: { method: 'PATCH', url: 'api/owner/orders/{id}/payment' },   // TODO assign
         },
         // query: { from, to }   response: { borrowed: [ { label, value } ], orders: [ { label, value } ] }
+        // (covers the whole app)
         reports: { method: 'GET', url: 'api/owner/reports' },        // TODO assign
       },
 
-      /* ---------------- Platform admin (Admin) ---------------- */
-      admin: {
-        // response: { users, owners, books, orders }
-        stats: { method: 'GET', url: 'api/admin/stats' },          // TODO assign
-        users: {
-          // query: { q }   response: [ { id, name, phone, active, created_at } ]
-          list:   { method: 'GET',   url: 'api/admin/users' },     // TODO assign
-          // path: {id}   body: { active: true | false }
-          toggle: { method: 'PATCH', url: 'api/admin/users/{id}' },     // TODO assign
-        },
-        owners: {
-          // query: { q }   response: [ { id, name, phone, library_name, books_count, active } ]
-          list:   { method: 'GET',   url: 'api/admin/owners' },     // TODO assign
-          toggle: { method: 'PATCH', url: 'api/admin/owners/{id}' },     // TODO assign
-        },
-        orders: {
-          // query: { status }   same shape as owner.orders.list
-          list: { method: 'GET', url: 'api/admin/orders' },         // TODO assign
-        },
-        // query: { from, to }   response: { borrowed: [ { label, value } ], orders: [ { label, value } ] }
-        reports: { method: 'GET', url: 'api/admin/reports' },        // TODO assign
-      },
     },
   };
 
@@ -132,7 +119,6 @@
     userBook:  @json(route('user.books.show', ['id' => '__ID__'])),
     userOrders:@json(route('user.orders')),
     dashboards: {
-      admin: @json(route('admin.dashboard')),
       owner: @json(route('owner.dashboard')),
       user:  @json(route('user.dashboard')),
     },

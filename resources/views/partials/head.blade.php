@@ -17,8 +17,7 @@
       d.setAttribute('data-theme', th);
       d.setAttribute('lang', l);
       d.setAttribute('dir', l === 'ar' ? 'rtl' : 'ltr');
-      d.setAttribute('dir', l === 'ar' ? 'rtl' : 'ltr');
-      if (localStorage.getItem('bl_sidebar') === '1') d.classList.add('sidebar-collapsed');
+      if (localStorage.getItem('bl_sidebar') === 'collapsed') d.classList.add('sidebar-collapsed');
     } catch (e) {}
   })();
 </script>
@@ -28,9 +27,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-{{-- Material Symbols (icons). This loads the whole icon set (~295 KB).
-     To load only the icons you use, append:  &icon_names=home,search,...  --}}
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+{{-- Material Symbols (icons). The FILL@0..1 axis is required: the favorite heart
+     switches between outline and filled with font-variation-settings 'FILL'.
+     To load only the icons you use, append:  &icon_names=home,search,...  (keep every icon name used in the views) --}}
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:FILL@0..1" rel="stylesheet">
 
 {{-- THEME FILE: edit colors in this file. --}}
 <link rel="stylesheet" href="{{ asset('css/theme.css') }}">

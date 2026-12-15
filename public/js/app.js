@@ -17,7 +17,7 @@
 (function () {
   'use strict';
 
-  var KEY = { theme: 'bl_theme', lang: 'bl_lang', token: 'bl_token', role: 'bl_role', cart: 'bl_cart' };
+  var KEY = { theme: 'bl_theme', lang: 'bl_lang', token: 'bl_token', role: 'bl_role', cart: 'bl_cart', sidebar: 'bl_sidebar' };
   var root = document.documentElement;
   var cfg = window.APP_CONFIG || { baseUrl: '', requireAuth: false, endpoints: {} };
 
@@ -85,6 +85,17 @@
     qsa('[data-theme-icon]').forEach(function (el) { el.textContent = th === 'dark' ? 'light_mode' : 'dark_mode'; });
   }
 
+  /* Sidebar fold (wide screens only; CSS ignores the class on small screens). */
+  function syncCollapseIcon() {
+    var c = root.classList.contains('sidebar-collapsed');
+    qsa('[data-collapse-icon]').forEach(function (el) { el.textContent = c ? 'menu' : 'menu_open'; });
+  }
+  function setSidebarCollapsed(c) {
+    root.classList.toggle('sidebar-collapsed', c);
+    lsSet(KEY.sidebar, c ? 'collapsed' : 'expanded');
+    syncCollapseIcon();
+  }
+
   /* ---------------------------------------------------------------- 4 --- */
   function toast(msg, type) {
     var stack = qs('#toastStack');
@@ -124,7 +135,7 @@
 
     var headers = { 'Accept': 'application/json', 'Accept-Language': lang() };
     var csrf = qs('meta[name="csrf-token"]');
-    if (csrf) headers['X-CSRF-TOKEN'] = csrf.getAttribute('content');
+    if (csrf && !/^https?:\/\//i.test(url)) headers['X-CSRF-TOKEN'] = csrf.getAttribute('content');   /* same-origin only */
     var token = lsGet(KEY.token);
     if (token) headers['Authorization'] = 'Bearer ' + token;   /* adjust if the backend uses cookies */
     var init = { method: ep.method || 'GET', headers: headers };
@@ -188,6 +199,21 @@
   function emptyRow(cols, icon) {
     return '<tr><td colspan="' + cols + '"><div class="empty"><span class="material-symbols-outlined">' + (icon || 'inbox') +
       '</span><span>' + esc(t('common.noData')) + '</span></div></td></tr>';
+  }
+
+  /**
+   * Empty state for tables. When there are no rows the whole table (and its
+   * horizontal scroll area) is hidden and a normal, non-scrolling message is
+   * shown in its place; when rows exist the table comes back.
+   *   App.tableEmpty(tbodyEl, rows.length === 0, 'receipt_long')
+   */
+  function tableEmpty(tbody, isEmpty, icon) {
+    var wrap = tbody && tbody.closest('.table-wrap'); if (!wrap) return;
+    var slot = wrap.parentNode.querySelector(':scope > .table-empty');
+    if (!isEmpty) { wrap.hidden = false; if (slot) slot.remove(); return; }
+    wrap.hidden = true;
+    if (!slot) { slot = document.createElement('div'); slot.className = 'empty table-empty'; wrap.parentNode.appendChild(slot); }
+    slot.innerHTML = '<span class="material-symbols-outlined">' + (icon || 'inbox') + '</span><span>' + esc(t('common.noData')) + '</span>';
   }
 
   /** Select used to change an order status / payment status. */
@@ -282,14 +308,8 @@
         var a = btn.getAttribute('data-action');
         if (a === 'toggle-lang') setLang(lang() === 'ar' ? 'en' : 'ar');
         else if (a === 'toggle-theme') setTheme(theme() === 'dark' ? 'light' : 'dark');
-        else if (a === 'toggle-sidebar') {
-          if (window.matchMedia('(min-width: 961px)').matches) {
-            var collapsed = root.classList.toggle('sidebar-collapsed');   // wide screen: collapse to icons
-            lsSet('bl_sidebar', collapsed ? '1' : '0');
-          } else {
-            document.body.classList.toggle('sidebar-open');               // small screen: slide-in drawer
-          }
-        }
+        else if (a === 'toggle-sidebar') document.body.classList.toggle('sidebar-open');
+        else if (a === 'toggle-sidebar-collapse') setSidebarCollapsed(!root.classList.contains('sidebar-collapsed'));
         else if (a === 'logout') logout();
         else if (a === 'toggle-notifications') {
           var p = qs('#notifPanel'); if (p) { p.hidden = !p.hidden; if (!p.hidden) loadNotifications(); }
@@ -302,6 +322,7 @@
   }
 
   function init() {
+    syncCollapseIcon();
     setTheme(theme());               /* syncs the toggle icon with what head.blade.php applied */
     translateDom();
     refreshLangUi();
@@ -314,7 +335,7 @@
     t: t, lang: lang, setLang: setLang, theme: theme, setTheme: setTheme, translateDom: translateDom,
     request: request, rows: rows, one: one, toast: toast, esc: esc, qs: qs, qsa: qsa,
     badge: badge, money: money, fmtDate: fmtDate, daysLeft: daysLeft, dueBadge: dueBadge,
-    emptyRow: emptyRow, statusSelect: statusSelect, bookCard: bookCard, barChart: barChart, cart: cart,
+    emptyRow: emptyRow, tableEmpty: tableEmpty, statusSelect: statusSelect, bookCard: bookCard, barChart: barChart, cart: cart,
     storage: { get: lsGet, set: lsSet, del: lsDel, KEY: KEY }, logout: logout,
     /** Run fn now and again whenever the language changes (for JS-built content). */
     onRender: function (fn) { fn(); document.addEventListener('app:langchange', fn); }

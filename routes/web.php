@@ -12,25 +12,17 @@ use Illuminate\Support\Facades\Route;
 | APP_CONFIG.requireAuth is true. Add server-side middleware here if your
 | backend team exposes session/cookie auth.
 |
-| View folder names match the project tree: admin / Owner / User.
+| View folder names match the project tree: Owner / User.
+| There is ONE owner who runs the whole app (no separate admin role).
 */
 
 Route::get('/', fn () => redirect()->route('login'));
 Route::view('/login', 'Authentication')->name('login');
 
-// ---- Admin -------------------------------------------------------------
-Route::prefix('admin')->name('admin.')->group(function () {
-    Route::view('/',        'admin.dashboard')->name('dashboard');
-    Route::view('/users',   'admin.users')->name('users');
-    Route::view('/owners',  'admin.owners')->name('owners');
-    Route::view('/books',   'admin.books')->name('books');
-    Route::view('/orders',  'admin.orders')->name('orders');
-    Route::view('/reports', 'admin.reports')->name('reports');
-});
-
-// ---- Library owner -----------------------------------------------------
+// ---- Owner (the single app owner, who also manages everything) --------
 Route::prefix('owner')->name('owner.')->group(function () {
     Route::view('/',                  'Owner.dashboard')->name('dashboard');
+    Route::view('/users',             'Owner.users')->name('users');
     Route::view('/books',             'Owner.books')->name('books');
     Route::view('/books/create',      'Owner.book-form')->name('books.create');
     Route::get('/books/{id}/edit',    fn ($id) => view('Owner.book-form', ['bookId' => $id]))->name('books.edit');

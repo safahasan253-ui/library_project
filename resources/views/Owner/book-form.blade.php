@@ -1,6 +1,6 @@
 {{-- ==========================================================================
      OWNER > Add / edit a book.
-     Fields (from the project brief): name, category, author, quantity, price, description.
+     Fields (from the project brief): name, category (sent as category_id), author, quantity, price, description.
      Add  : /owner/books/create       -> API owner.books.create
      Edit : /owner/books/{id}/edit    -> API books.show (prefill) + owner.books.update
      API also used: categories.list
@@ -26,7 +26,7 @@
       </div>
       <div class="form-group">
         <label class="label" for="fCategory" data-i18n="book.category"></label>
-                {{-- Options come from categories.list. The backend expects category_id (a number). --}}
+        {{-- Options come from categories.list. The backend expects category_id (a number). --}}
         <select class="select" id="fCategory" name="category_id" required>
           <option value="">-</option>
         </select>
@@ -88,7 +88,7 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault(); err.textContent = '';
       var data = {};
-            ['name', 'category_id', 'author', 'quantity', 'price', 'description'].forEach(function (k) { data[k] = form.elements[k].value.trim(); });
+      ['name', 'category_id', 'author', 'quantity', 'price', 'description'].forEach(function (k) { data[k] = form.elements[k].value.trim(); });
       if (!data.name || !data.category_id || !data.author || data.quantity === '' || data.price === '') { err.textContent = App.t('form.required'); return; }
       data.category_id = Number(data.category_id); data.quantity = Number(data.quantity); data.price = Number(data.price);
 

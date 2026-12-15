@@ -1,7 +1,7 @@
 {{-- ==========================================================================
      Dashboard layout (sidebar + topbar + content).
      Child views:
-         @extends('layouts.app', ['role' => 'owner'])     // admin | owner | user
+         @extends('layouts.app', ['role' => 'owner'])     // owner | user
          @section('title_key', 'nav.orders')              // i18n key for page title
          @section('content') ... @endsection
          @push('scripts') ... @endpush
