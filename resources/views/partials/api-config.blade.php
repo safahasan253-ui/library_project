@@ -19,7 +19,7 @@
 <script>
   window.APP_CONFIG = {
     // TODO: API base URL, e.g. 'https://api.example.com/api/v1'
-    baseUrl: '/',
+    baseUrl: 'https://10.42.0.34:8000/api',
 
     // TODO: set to true once sign-in works. While false, every dashboard page
     // can be opened directly (useful for previewing the UI without a backend).
@@ -31,65 +31,65 @@
       auth: {
         // body: { phone, password }
         // response: { data: { token, user: { name, role: 'owner' | 'borrower' } } }  ('borrower' is mapped to 'user' in Authentication.blade.php)
-        login:  { method: 'POST', url: 'api/login' },   // TODO assign
-        logout: { method: 'POST', url: 'api/logout' },   // TODO assign
+        login:  { method: 'POST', url: '/login' },   // TODO assign
+        logout: { method: 'POST', url: '/logout' },   // TODO assign
       },
 
       /* ---------------- Shared (all roles) ---------------- */
       categories: {
         // response: [ { id, name } ]
-        list: { method: 'GET', url: 'api/categories' },      // TODO assign
+        list: { method: 'GET', url: '/categories' },      // TODO assign
       },
       books: {
         // query: { search, category_id }   response: [ { id, name, category: { id, name }, category_id, author, quantity, price, description, cover_url?, is_favorite? } ]
-        search: { method: 'GET', url: 'api/books' },    // TODO assign
+        search: { method: 'GET', url: '/books' },    // TODO assign
         // path: {id}               response: one book object
-        show:   { method: 'GET', url: 'api/books/{id}' },    // TODO assign
+        show:   { method: 'GET', url: '/books' },    // TODO assign
       },
       notifications: {
         // response: [ { id, title, body, read, created_at } ]
         // Backend creates: "days left to return" for borrowers, "new order request" for owners.
-        list: { method: 'GET', url: 'api/notifications' },      // TODO assign
+        list: { method: 'GET', url: '/notifications' },      // TODO assign
       },
 
       /* ---------------- Borrower (User) ---------------- */
       user: {
         orders: {
           // response: [ { id, status, payment_status, created_at, items: [ { book_name, return_date } ] } ]
-          list:         { method: 'GET',   url: 'api/orders' },   // TODO assign
+          list:         { method: 'GET',   url: '/orders' },   // TODO assign
           // body: { items: [ { book_id, return_date } ], location: { address, lat, lng },
           //         payment: { method, details } }   (needs server approval)
-          create:       { method: 'POST',  url: 'api/orders' },   // TODO assign
+          create:       { method: 'POST',  url: '/orders' },   // TODO assign
           // path: {id}   body: { status: 'preparing' | 'sent' | 'received' }
-          updateStatus: { method: 'PATCH', url: 'api/orders/{id}/status' },   // TODO assign
+          updateStatus: { method: 'PATCH', url: '/orders/{id}/status' },   // TODO assign
         },
         favorites: {
           // response: same book objects as books.search
-          list:   { method: 'GET',    url: 'api/favorites' },   // TODO assign
+          list:   { method: 'GET',    url: '/favorites' },   // TODO assign
           // body: { book_id }
-          add:    { method: 'POST',   url: 'api/favorites' },   // TODO assign
+          add:    { method: 'POST',   url: '/favorites' },   // TODO assign
           // path: {id} = FAVORITE id (the id of the favorites row, not the book id)
-          remove: { method: 'DELETE', url: 'api/favorites/{id}' },   // TODO assign
+          remove: { method: 'DELETE', url: '/favorites/{id}' },   // TODO assign
         },
         // query: { from, to }
         // response: { borrowed: [ { label, value } ], orders: [ { label, value } ] }
-        reports: { method: 'GET', url: 'api/reports' },        // TODO assign
+        reports: { method: 'GET', url: '/reports' },        // TODO assign
       },
 
       /* ---------------- Owner (the single app owner; also manages users) ---------------- */
       owner: {
         // response: { total_users, total_books, pending_orders, active_loans, unpaid_orders }
-        stats: { method: 'GET', url: 'api/owner/stats' },          // TODO assign
+        stats: { method: 'GET', url: '/owner/stats' },          // TODO assign
         books: {
           // body: { name, category_id, author, quantity, price, description }
-          create: { method: 'POST', url: 'api/books' },
+          create: { method: 'POST', url: '/books' },
           // path: {id}   body: same as create
-          update: { method: 'PUT',  url: 'api/books/{id}' },
+          update: { method: 'PUT',  url: '/books/{id}' },
         },
         users: {
           // query: { search }   response: [ { id, name, phone, active, created_at } ]
           // The backend does not have these routes yet. Left empty on purpose: the Users page then shows
-          // a "not assigned yet" message. Suggested routes: GET /api/users and PATCH /api/users/{id}.
+          // a "not assigned yet" message. Suggested routes: GET //users and PATCH //users/{id}.
           list:   { method: 'GET',   url: '' },                  // TODO assign
           // path: {id}   body: { active: true | false }
           toggle: { method: 'PATCH', url: '' },                  // TODO assign
@@ -98,16 +98,16 @@
           // query: { status }
           // response: [ { id, user: { name, phone }, location, payment_info, status, payment_status, created_at,
           //               items: [ { book_name, return_date } ] } ]
-          list:          { method: 'GET',   url: 'api/owner/orders' },   // TODO assign
+          list:          { method: 'GET',   url: '/owner/orders' },   // TODO assign
           // path: {id}   body: { status }
           // NOTE: when status becomes 'sent' the BACKEND must reduce each book's quantity automatically.
-          updateStatus:  { method: 'PATCH', url: 'api/owner/orders/{id}/status' },   // TODO assign
+          updateStatus:  { method: 'PATCH', url: '/owner/orders/{id}/status' },   // TODO assign
           // path: {id}   body: { payment_status: 'unpaid' | 'paid' }
-          updatePayment: { method: 'PATCH', url: 'api/owner/orders/{id}/payment' },   // TODO assign
+          updatePayment: { method: 'PATCH', url: '/owner/orders/{id}/payment' },   // TODO assign
         },
         // query: { from, to }   response: { borrowed: [ { label, value } ], orders: [ { label, value } ] }
         // (covers the whole app)
-        reports: { method: 'GET', url: 'api/owner/reports' },        // TODO assign
+        reports: { method: 'GET', url: '/owner/reports' },        // TODO assign
       },
 
     },
