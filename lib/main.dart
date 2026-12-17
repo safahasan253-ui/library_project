@@ -13,11 +13,10 @@ class LibraryApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Library',
+      title: 'BookNest',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
-   home: const SplashScreen(),
-
+      home: const SplashScreen(),
     );
   }
 }
