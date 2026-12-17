@@ -1,21 +1,23 @@
 
+
+import 'package:dio/dio.dart';
+
 import '../models/user.dart';
+import 'api_client.dart';
+import 'token_storage.dart';
 
 class AuthService {
   AuthService._();
 
   static final AuthService instance = AuthService._();
 
-  final Map<String, Map<String, String>> _demoAccounts = {};
-  final Map<String, Map<String, String>> _pendingAccounts = {};
+  final Dio _dio = ApiClient.instance.dio;
 
   User? _currentUser;
-  int _nextId = 1;
-
-  static const String demoOtp = '123456';
 
   User? get currentUser => _currentUser;
 
+  // 1. Register
   Future<void> register({
     required String name,
     required String phoneNumber,
@@ -23,99 +25,80 @@ class AuthService {
     required String password,
     required String role,
   }) async {
-    final phone = phoneNumber.trim();
-    final userEmail = email.trim().toLowerCase();
-
-    if (_demoAccounts.containsKey(phone) ||
-        _pendingAccounts.values.any(
-              (account) => account['phone'] == phone,
-        )) {
-      throw Exception('This phone number is already registered');
+    try {
+      await _dio.post(
+        '/register',
+        data: {
+          'name': name.trim(),
+          'phone': phoneNumber.trim(),
+          'email': email.trim().toLowerCase(),
+          'password': password,
+          'password_confirmation': password,
+          'role': role,
+        },
+      );
+    } on DioException catch (e) {
+      throw Exception(_getErrorMessage(e));
     }
-
-    if (_demoAccounts.values.any(
-          (account) => account['email'] == userEmail,
-    ) ||
-        _pendingAccounts.containsKey(userEmail)) {
-      throw Exception('This email is already registered');
-    }
-
-    _pendingAccounts[userEmail] = {
-      'id': (_nextId++).toString(),
-      'name': name.trim(),
-      'phone': phone,
-      'email': userEmail,
-      'password': password,
-      'role': role,
-    };
   }
 
+  // 2. Verify Email
   Future<void> verifyEmail({
     required String email,
     required String otp,
   }) async {
-    final userEmail = email.trim().toLowerCase();
-    final account = _pendingAccounts[userEmail];
-
-    if (account == null) {
-      throw Exception('Registration information was not found');
+    try {
+      await _dio.post(
+        '/verify-email',
+        data: {
+          'email': email.trim().toLowerCase(),
+          'code': otp.trim(),
+        },
+      );
+    } on DioException catch (e) {
+      throw Exception(_getErrorMessage(e));
     }
-
-    if (otp.trim() != demoOtp) {
-      throw Exception('Incorrect verification code');
-    }
-
-    _demoAccounts[account['phone']!] = {
-      'id': account['id']!,
-      'name': account['name']!,
-      'phone': account['phone']!,
-      'email': account['email']!,
-      'password': account['password']!,
-      'role': account['role']!,
-      'verified': 'true',
-    };
-
-    _pendingAccounts.remove(userEmail);
   }
 
+  // 3. Resend OTP
+  // لا يوجد مسار لإعادة الإرسال ضمن مسارات Backend التي اطلعنا عليها.
   Future<void> resendOtp({required String email}) async {
-    final userEmail = email.trim().toLowerCase();
-
-    if (!_pendingAccounts.containsKey(userEmail)) {
-      throw Exception('Registration information was not found');
-    }
-
-    // Demo only: the OTP is always 123456.
-    // The real backend will send a new code by email.
+    throw Exception(
+      'Resend OTP endpoint is not available in the backend yet.',
+    );
   }
 
+  // 4. Login
   Future<User> login({
     required String phoneNumber,
     required String password,
   }) async {
-    final phone = phoneNumber.trim();
-    final account = _demoAccounts[phone];
+    try {
+      final response = await _dio.post(
+        '/login',
+        data: {
+          'phone': phoneNumber.trim(),
+          'password': password,
+        },
+      );
 
-    if (account == null || account['password'] != password) {
-      throw Exception('Mobile number or password is incorrect');
+      final data = response.data['data'];
+
+      final token = data['token'] as String;
+      final userData = data['user'] as Map<String, dynamic>;
+
+      await TokenStorage.saveToken(token);
+
+      _currentUser = User.fromJson(userData);
+
+      return _currentUser!;
+    } on DioException catch (e) {
+      throw Exception(_getErrorMessage(e));
     }
-
-    if (account['verified'] != 'true') {
-      throw Exception('Please verify your email before logging in');
-    }
-
-    _currentUser = User(
-      id: account['id']!,
-      name: account['name']!,
-      phoneNumber: phone,
-      email: account['email']!,
-      role: account['role']!,
-      isEmailVerified: true,
-    );
-
-    return _currentUser!;
   }
 
+  // 5. Update Profile
+  // حالياً تعديل محلي فقط، لأن مسار تحديث الملف الشخصي غير متوفر لدينا.
   Future<void> updateProfile({required String name}) async {
     final user = _currentUser;
 
@@ -124,15 +107,39 @@ class AuthService {
     }
 
     _currentUser = user.copyWith(name: name.trim());
+  }
 
-    final account = _demoAccounts[user.phoneNumber];
+  // 6. Logout
+  Future<void> logout() async {
+    try {
+      await _dio.post('/logout');
 
-    if (account != null) {
-      account['name'] = name.trim();
+      await TokenStorage.deleteToken();
+
+      _currentUser = null;
+    } on DioException catch (e) {
+      throw Exception(_getErrorMessage(e));
     }
   }
 
-  Future<void> logout() async {
-    _currentUser = null;
+  String _getErrorMessage(DioException e) {
+    final data = e.response?.data;
+
+    if (data is Map<String, dynamic>) {
+      if (data['message'] != null) {
+        return data['message'].toString();
+      }
+
+      if (data['errors'] is Map) {
+        final errors = data['errors'] as Map;
+        final firstError = errors.values.first;
+
+        if (firstError is List && firstError.isNotEmpty) {
+          return firstError.first.toString();
+        }
+      }
+    }
+
+    return e.message ?? 'Something went wrong';
   }
 }

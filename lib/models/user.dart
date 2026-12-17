@@ -21,11 +21,11 @@ class User {
   factory User.fromJson(Map<String, dynamic> json) {
     return User(
       id: json['id'].toString(),
-      name: json['name'] as String? ?? '',
-      phoneNumber: json['phone'] as String? ?? '',
-      email: json['email'] as String? ?? '',
-      role: json['role'] as String? ?? 'borrower',
-      isEmailVerified: json['isEmailVerified'] as bool? ?? false,
+      name: json['name']?.toString() ?? '',
+      phoneNumber: json['phone']?.toString() ?? '',
+      email: json['email']?.toString() ?? '',
+      role: json['role']?.toString() ?? 'borrower',
+      isEmailVerified: json['email_verified_at'] != null,
     );
   }
 
@@ -36,7 +36,8 @@ class User {
       'phone': phoneNumber,
       'email': email,
       'role': role,
-      'isEmailVerified': isEmailVerified,
+      'email_verified_at':
+          isEmailVerified ? 'verified' : null,
     };
   }
 
@@ -53,8 +54,8 @@ class User {
       phoneNumber: phoneNumber ?? this.phoneNumber,
       email: email ?? this.email,
       role: role ?? this.role,
-      isEmailVerified: isEmailVerified ?? this.isEmailVerified,
+      isEmailVerified:
+          isEmailVerified ?? this.isEmailVerified,
     );
   }
 }
-
