@@ -33,8 +33,14 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
         ];
     }
+
     public function favorites(): HasMany
-{
-    return $this->hasMany(Favorite::class);
-}
+    {
+        return $this->hasMany(Favorite::class);
+    }
+
+    public function reviews(): HasMany
+    {
+        return $this->hasMany(Review::class);
+    }
 }

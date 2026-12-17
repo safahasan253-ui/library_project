@@ -7,6 +7,7 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\BookController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\FavoriteController;
+use App\Http\Controllers\ReviewController;
 
 // Register and Login
 Route::post('/register', [AuthController::class, 'register']);
@@ -49,5 +50,20 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/favorites', [FavoriteController::class, 'store']);
 
     Route::delete('/favorites/{id}', [FavoriteController::class, 'destroy']);
+
+});
+// Book Reviews Routes
+
+// Public: View book reviews
+Route::get('/books/{book}/reviews', [ReviewController::class, 'index']);
+
+// Borrower Only: Add, Update and Delete Reviews
+Route::middleware(['auth:sanctum', 'role:borrower'])->group(function () {
+
+    Route::post('/books/{book}/reviews', [ReviewController::class, 'store']);
+
+    Route::put('/books/{book}/reviews', [ReviewController::class, 'update']);
+
+    Route::delete('/books/{book}/reviews', [ReviewController::class, 'destroy']);
 
 });
