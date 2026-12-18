@@ -1,5 +1,5 @@
-{{-- USER > My orders: view orders, return dates (days left) and change the order status.
-     API: user.orders.list, user.orders.updateStatus --}}
+{{-- USER > My orders: view orders, return dates (days left) and see the order status.
+     API: user.orders.list (read-only: the backend lets only the owner change statuses) --}}
 @extends('layouts.app', ['role' => 'user'])
 @section('title_key', 'nav.myOrders')
 

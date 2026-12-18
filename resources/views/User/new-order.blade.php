@@ -2,7 +2,7 @@
      USER > New order: books in the order + return date for each, delivery
      location and payment information. The server must approve the order.
      API: user.orders.create
-       body: { items:[{book_id, return_date}], location:{address,lat,lng}, payment:{method,details} }
+       body: { items:[{book_id, quantity, return_date}], location:'text', payment_method, payment_reference? }
      ========================================================================== --}}
 @extends('layouts.app', ['role' => 'user'])
 @section('title_key', 'nav.newOrder')
@@ -56,6 +56,7 @@
   (function () {
     var geo = { lat: null, lng: null };
     var list = document.getElementById('cartList');
+    var minDate = new Date(Date.now() + 86400000).toISOString().slice(0, 10);   /* backend: return_date must be after today */
 
     function render() {
       var items = App.cart.get();
@@ -67,7 +68,7 @@
       list.innerHTML = items.map(function (i) {
         return '<div class="cart-row"><div><strong>' + App.esc(i.name) + '</strong><span class="cell-sub">' + App.esc(i.author) + '</span></div>' +
           '<div><label class="sr-only" for="rd' + App.esc(i.book_id) + '">' + App.esc(App.t('order.returnDate')) + '</label>' +
-          '<input class="input" type="date" id="rd' + App.esc(i.book_id) + '" data-return="' + App.esc(i.book_id) + '" value="' + App.esc(i.return_date) + '"></div>' +
+          '<input class="input" type="date" id="rd' + App.esc(i.book_id) + '" data-return="' + App.esc(i.book_id) + '" min="' + minDate + '" value="' + App.esc(i.return_date) + '"></div>' +
           '<button type="button" class="btn btn-danger btn-sm" data-remove="' + App.esc(i.book_id) + '"><span class="material-symbols-outlined icon-sm">delete</span><span>' + App.esc(App.t('common.remove')) + '</span></button></div>';
       }).join('');
     }
@@ -101,11 +102,16 @@
       if (!address && geo.lat === null) { err.textContent = App.t('order.locationRequired'); return; }
 
       // API: user.orders.create
-      App.request('user.orders.create', { body: {
-        items: items.map(function (i) { return { book_id: i.book_id, return_date: i.return_date }; }),
-        location: { address: address, lat: geo.lat, lng: geo.lng },
-        payment: { method: document.getElementById('payMethod').value, details: document.getElementById('payDetails').value.trim() }
-      } }).then(function (res) {
+      // The backend wants location as ONE string, a flat payment_method / payment_reference and a quantity per item.
+      var where = address + (geo.lat !== null ? (address ? ' ' : '') + '(' + geo.lat.toFixed(6) + ', ' + geo.lng.toFixed(6) + ')' : '');
+      var ref = document.getElementById('payDetails').value.trim();
+      var body = {
+        items: items.map(function (i) { return { book_id: i.book_id, quantity: 1, return_date: i.return_date }; }),
+        location: where,
+        payment_method: document.getElementById('payMethod').value
+      };
+      if (ref) body.payment_reference = ref;
+      App.request('user.orders.create', { body: body }).then(function (res) {
         if (!res) return;
         App.cart.clear();
         App.toast(App.t('user.orderSent'), 'success');

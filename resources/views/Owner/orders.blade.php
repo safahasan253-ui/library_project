@@ -1,4 +1,4 @@
-{{-- OWNER > Orders: view, change order status (preparing / sent / received) and payment status (unpaid / paid).
+{{-- OWNER > Orders: view, change order status (preparing / shipped / received) and payment status (unpaid / paid).
      API: owner.orders.list, owner.orders.updateStatus, owner.orders.updatePayment --}}
 @extends('layouts.app', ['role' => 'owner'])
 @section('title_key', 'nav.orders')

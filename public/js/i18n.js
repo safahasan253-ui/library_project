@@ -52,7 +52,7 @@ window.I18N = {
     'notif.empty': 'No notifications.',
 
     /* statuses */
-    'status.preparing': 'Preparing', 'status.sent': 'Sent', 'status.received': 'Received',
+    'status.preparing': 'Preparing', 'status.shipped': 'Shipped', 'status.received': 'Received',
     'status.unpaid': 'Unpaid', 'status.paid': 'Paid',
 
     /* books */
@@ -89,7 +89,7 @@ window.I18N = {
     'owner.booksSub': 'Search, review and edit all the books.',
     'owner.editBook': 'Edit book',
     'owner.ordersSub': 'Update the delivery status and payment status of each order.',
-    'owner.stockNote': 'When an order is marked as "Sent", the stock of its books is reduced automatically.',
+    'owner.stockNote': 'When an order is marked as "Shipped", the stock of its books is reduced automatically.',
 
     /* user (borrower) */
     'user.browseTitle': 'Find your next book', 'user.browseSub': 'Browse the library by category or search by name.',
@@ -140,7 +140,7 @@ window.I18N = {
     'toast.saved': 'تم الحفظ.',
     'notif.empty': 'لا توجد إشعارات.',
 
-    'status.preparing': 'قيد التحضير', 'status.sent': 'تم الإرسال', 'status.received': 'مستلمة',
+    'status.preparing': 'قيد التحضير', 'status.shipped': 'تم الشحن', 'status.received': 'مستلمة',
     'status.unpaid': 'غير مدفوع', 'status.paid': 'مدفوع',
 
     'book.name': 'اسم الكتاب', 'book.category': 'التصنيف', 'book.author': 'المؤلف',
@@ -172,7 +172,7 @@ window.I18N = {
     'owner.booksSub': 'ابحث في كل الكتب وراجعها وعدّلها.',
     'owner.editBook': 'تعديل الكتاب',
     'owner.ordersSub': 'حدّث حالة التوصيل وحالة الدفع لكل طلب.',
-    'owner.stockNote': 'عند تغيير حالة الطلب إلى «تم الإرسال» تُخفَّض كميات كتبه تلقائيًا.',
+    'owner.stockNote': 'عند تغيير حالة الطلب إلى «تم الشحن» تُخفَّض كميات كتبه تلقائيًا.',
 
     'user.browseTitle': 'اعثر على كتابك التالي', 'user.browseSub': 'تصفّح المكتبة حسب التصنيف أو ابحث بالاسم.',
     'user.bookDetails': 'تفاصيل الكتاب', 'user.addToOrder': 'أضف إلى طلبي', 'user.addedToOrder': 'تمت الإضافة إلى طلبك.',

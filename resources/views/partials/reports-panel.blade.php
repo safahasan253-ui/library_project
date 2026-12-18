@@ -45,6 +45,11 @@
       document.getElementById('ordersTotal').textContent = sum(data.orders);
     }
 
+    function iso(d) { return d.toISOString().slice(0, 10); }
+    var fromEl = document.getElementById('repFrom'), toEl = document.getElementById('repTo');
+    if (!toEl.value)   toEl.value   = iso(new Date());                          /* backend requires from AND to */
+    if (!fromEl.value) fromEl.value = iso(new Date(Date.now() - 30 * 86400000));
+
     function load() {
       // API: {{ $endpoint }}  (assign in partials/api-config.blade.php)
       App.request(@json($endpoint), { query: {
@@ -52,8 +57,10 @@
         to:   document.getElementById('repTo').value
       } }).then(function (res) {
         var r = App.one(res) || {};
-        data.borrowed = r.borrowed || [];
-        data.orders   = r.orders   || [];
+        var lbl = [fromEl.value, toEl.value].join(' → ');
+        /* Backend returns totals { orders_count, borrowed_books_count }; arrays are used if it ever sends them. */
+        data.borrowed = r.borrowed || (r.borrowed_books_count != null ? [{ label: lbl, value: r.borrowed_books_count }] : []);
+        data.orders   = Array.isArray(r.orders) ? r.orders : (r.orders_count != null ? [{ label: lbl, value: r.orders_count }] : []);
         render();
       });
     }

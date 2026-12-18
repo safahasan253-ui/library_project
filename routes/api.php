@@ -1,4 +1,3 @@
-
 <?php
 
 use Illuminate\Http\Request;
@@ -96,6 +95,14 @@ Route::middleware(['auth:sanctum', 'role:owner'])->group(function () {
 
     // View reports
     Route::get('/orders/reports', [OrderController::class, 'reports']);
+    Route::get('/users', function (\Illuminate\Http\Request $request) {
+    return response()->json([
+        'status' => true,
+        'data' => \App\Models\User::where('role', 'borrower')
+            ->when($request->search, fn ($q, $s) => $q->where('name', 'like', "%$s%")->orWhere('phone', 'like', "%$s%"))
+            ->get(['id', 'name', 'phone', 'created_at']),
+    ]);
+});
 
 });
 Route::middleware('auth:sanctum')->group(function () {

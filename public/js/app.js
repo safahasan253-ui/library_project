@@ -113,8 +113,8 @@
 
   /**
    * Call an endpoint declared in partials/api-config.blade.php.
-   *   App.request('owner.orders.list', { query: {status:'sent'} })
-   *   App.request('owner.orders.updateStatus', { params: {id: 5}, body: {status:'sent'} })
+   *   App.request('owner.orders.list', { query: {status:'shipped'} })
+   *   App.request('owner.orders.updateStatus', { params: {id: 5}, body: {status:'shipped'} })
    * Resolves with the parsed JSON, or null when the endpoint is not assigned
    * yet / the request failed (a toast explains why). Never rejects.
    */
@@ -161,13 +161,15 @@
     if (Array.isArray(res)) return res;
     if (Array.isArray(res.data)) return res.data;
     if (res.data && Array.isArray(res.data.data)) return res.data.data;
+    if (Array.isArray(res.orders)) return res.orders;               /* OrderController: { orders: [...] } */
+    if (Array.isArray(res.notifications)) return res.notifications; /* { notifications: [...] } */
     return [];
   }
   /** Normalise single-object responses: {..} or {data:{..}} */
   function one(res) { return res ? (res.data && !Array.isArray(res.data) ? res.data : res) : null; }
 
   /* ---------------------------------------------------------------- 5 --- */
-  var STATUS_BADGE = { preparing: 'warning', sent: 'info', received: 'success', unpaid: 'danger', paid: 'success' };
+  var STATUS_BADGE = { preparing: 'warning', shipped: 'info', received: 'success', unpaid: 'danger', paid: 'success' };
   function badge(status) {
     return '<span class="badge badge-' + (STATUS_BADGE[status] || '') + '">' + esc(t('status.' + status)) + '</span>';
   }
@@ -218,8 +220,13 @@
 
   /** Select used to change an order status / payment status. */
   function statusSelect(kind, id, current) {
-    var opts = kind === 'payment' ? ['unpaid', 'paid'] : ['preparing', 'sent', 'received'];
-    return '<select class="select select-sm" data-' + kind + '-select="' + esc(id) + '">' + opts.map(function (o) {
+    /* The backend only allows preparing -> shipped -> received and unpaid -> paid, so only the
+       current value and the next allowed one are offered. A finished value is locked. */
+    var flow = kind === 'payment' ? ['unpaid', 'paid'] : ['preparing', 'shipped', 'received'];
+    var at = Math.max(0, flow.indexOf(current));
+    var opts = flow.slice(at, at + 2);
+    var locked = opts.length < 2;
+    return '<select class="select select-sm" data-' + kind + '-select="' + esc(id) + '"' + (locked ? ' disabled' : '') + '>' + opts.map(function (o) {
       return '<option value="' + o + '"' + (o === current ? ' selected' : '') + '>' + esc(t('status.' + o)) + '</option>';
     }).join('') + '</select>';
   }
@@ -288,16 +295,35 @@
     if (!lsGet(KEY.token) || (role && lsGet(KEY.role) !== role)) logout(true);
   }
 
+  /** Marks the notifications that were unread as read on the backend (PUT notifications/{id}/read). */
+  function markNotificationsRead() {
+    setTimeout(function () {
+      (loadNotifications.items || []).filter(function (n) { return !n.read_at && !n.read; }).forEach(function (n) {
+        request('notifications.read', { params: { id: n.id }, body: {} });
+      });
+      var dot = qs('#notifCount'); if (dot) dot.hidden = true;
+    }, 1200);
+  }
+
   function loadNotifications() {
     var list = qs('#notifList'); if (!list) return;
     request('notifications.list').then(function (res) {
       var items = rows(res);
+      loadNotifications.items = items;
+      /* Laravel database notifications: { id, data:{...}, read_at, created_at } */
+      items = items.map(function (n) {
+        var d = n.data || {};
+        return { id: n.id, read: n.read != null ? n.read : !!n.read_at, created_at: n.created_at,
+                 title: n.title || d.title || t('nav.notifications'),
+                 body: n.body || d.message || d.body || d.text || '' };
+      });
       var unread = items.filter(function (n) { return !n.read; }).length;
       var dot = qs('#notifCount');
       if (dot) { dot.textContent = unread; dot.hidden = unread === 0; }
       list.innerHTML = items.length ? items.map(function (n) {
         return '<div class="notif-item' + (n.read ? '' : ' is-unread') + '"><strong>' + esc(n.title) + '</strong><span>' + esc(n.body) + '</span><small>' + fmtDate(n.created_at) + '</small></div>';
       }).join('') : '<div class="empty">' + esc(t('notif.empty')) + '</div>';
+      var panel = qs('#notifPanel'); if (panel && !panel.hidden) markNotificationsRead();   /* panel is open: mark as read */
     });
   }
 

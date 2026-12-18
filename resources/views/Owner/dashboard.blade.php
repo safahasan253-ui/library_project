@@ -1,4 +1,4 @@
-{{-- OWNER > Dashboard. API: owner.stats (total_users, total_books, pending_orders, active_loans, unpaid_orders), owner.orders.list --}}
+{{-- OWNER > Dashboard. API: books.search + owner.orders.list (stats are computed in the page) --}}
 @extends('layouts.app', ['role' => 'owner'])
 @section('title_key', 'nav.dashboard')
 
@@ -34,10 +34,21 @@
 
 @push('scripts')
 <script>
-  // API: owner.stats -> { total_users, total_books, pending_orders, active_loans, unpaid_orders }
-  App.request('owner.stats').then(function (res) {
-    var s = App.one(res); if (!s) return;
-    App.qsa('[data-stat]').forEach(function (el) { var v = s[el.getAttribute('data-stat')]; if (v != null) el.textContent = v; });
+  // The backend has no stats route, so the tiles are computed from two existing ones:
+  //   books.search (GET /api/books)  and  owner.orders.list (GET /api/orders)
+  Promise.all([App.request('books.search'), App.request('owner.orders.list')]).then(function (r) {
+    var books = App.rows(r[0]), orders = App.rows(r[1]);
+    // The backend has no users route, so borrowers are counted from the users attached to the orders it returns.
+    var ids = {};
+    orders.forEach(function (o) { if (o.user && o.user.id != null) ids[o.user.id] = true; else if (o.user_id != null) ids[o.user_id] = true; });
+    var stats = {
+      total_users:    Object.keys(ids).length,
+      total_books:    books.length,
+      pending_orders: orders.filter(function (o) { return o.status === 'preparing'; }).length,
+      active_loans:   orders.filter(function (o) { return o.status === 'shipped'; }).length,
+      unpaid_orders:  orders.filter(function (o) { return o.payment_status !== 'paid'; }).length
+    };
+    App.qsa('[data-stat]').forEach(function (el) { var v = stats[el.getAttribute('data-stat')]; if (v != null) el.textContent = v; });
   });
 </script>
 @endpush
