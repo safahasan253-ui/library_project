@@ -19,7 +19,7 @@
 <script>
   window.APP_CONFIG = {
     // TODO: replace TEAMMATE-IP with the backend address, no trailing slash, e.g. 'http://192.168.1.20:8000'
-    baseUrl: 'http://127.0.0.1:8000',
+    baseUrl: 'http://192.168.1.5:8000',
 
     // TODO: set to true once sign-in works. While false, every dashboard page
     // can be opened directly (useful for previewing the UI without a backend).

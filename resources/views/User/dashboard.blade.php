@@ -23,6 +23,7 @@
 <script>
   (function () {
     var books = [], categories = [], active = '', timer, seq = 0;   // seq: ignore answers that arrive after a newer search
+    var favs = [];
     var grid = document.getElementById('bookGrid');
 
     function renderChips() {
@@ -45,8 +46,15 @@
     function loadBooks() {
       var mine = ++seq;
       // API: books.search (query: search, category_id)
+      App.request('user.favorites.list')
+        .then(function (res) {favs = App.rows(res);  });
       App.request('books.search', { query: { search: document.getElementById('bookSearch').value.trim(), category_id: active } })
-        .then(function (res) { if (mine !== seq) return; books = App.rows(res); renderBooks(); });
+        .then(function (res) { if (mine !== seq) return; books = App.rows(res); var booksWithFav = books.map(function (b) {
+        return Object.assign({}, b, { is_favorite: favs.some(function (f) { return String(f.book_id) === String(b.id); }) });
+      });
+      books = booksWithFav;
+      renderBooks();});
+      
     }
 
     // API: categories.list

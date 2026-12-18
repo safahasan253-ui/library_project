@@ -61,17 +61,24 @@ foreach ($requestedQuantities as $bookId => $quantity) {
         }
 
         // Send notification to library owners
-      DB::afterCommit(function () use ($order) {
+              // Send notification to library owners
+        DB::afterCommit(function () use ($order) {
 
-    $owners = User::where('role', 'owner')->get();
+            $owners = User::where('role', 'owner')->get();
 
-    foreach ($owners as $owner) {
-        $owner->notify(new NewOrderNotification($order));
-    }
+            foreach ($owners as $owner) {
+                $owner->notify(new NewOrderNotification($order));
+            }
 
-});
+        });
+
+        return response()->json([
+            'status' => true,
+            'message' => 'Order created successfully',
+            'order' => $order->load('items.book'),
+        ], 201);
+    });
 }
-
 
 public function myOrders(Request $request)
 {
