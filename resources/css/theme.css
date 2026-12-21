@@ -1,0 +1,652 @@
+/* ==========================================================================
+   BOOK LENDING DASHBOARD : THEME FILE
+   Palette 01 "Editorial Library" (Warm Paper & Forest Ink)
+   Light theme  = "Warm Paper & Forest Ink"
+   Dark theme   = "Deep Pine & Warm Charcoal"
+   --------------------------------------------------------------------------
+   HOW THIS FILE IS ORGANIZED
+     1. COLOR PALETTE (light)   <- EDIT COLORS HERE
+     2. COLOR PALETTE (dark)    <- EDIT COLORS HERE (same token names)
+     3. Non-color tokens        (fonts, radius, spacing, layout sizes)
+     4. Base / reset
+     5. Layout                  (sidebar, topbar, content area)
+     6. Components              (buttons, cards, forms, tables, badges, ...)
+     7. Reports chart
+     8. RTL adjustments
+     9. Responsive rules
+
+   HOW TO CHANGE THE COLOR PALETTE
+     * Every color used by the dashboard comes from the tokens in sections 1
+       and 2. Nothing below section 2 contains a hard-coded color, except
+       black/white shadows.
+     * Change the hex value of a token in BOTH blocks (light and dark) to
+       re-color the whole dashboard.
+     * To switch to a different palette from your palette sheet, replace the
+       hex values using the mapping table below.
+
+   PALETTE SHEET -> TOKEN MAPPING
+     Sheet label                 Token                       Used for
+     --------------------------  --------------------------  ---------------------
+     Ground / Paper / Charcoal   --bg                        page background
+     (secondary swatch)          --bg-alt, --surface         cards, sidebar, inputs
+     Primary (Actions)           --primary                   main buttons, active nav
+     Accent (Lender / Due)       --accent                    highlights, secondary CTA
+     Status Due                  --warning                   "preparing", due soon
+     Status Late                 --danger                    unpaid, overdue, errors
+     Ink / Light text            --text                      main text
+     (derived, not on the sheet) --*-soft, --border, --info, --success, --muted
+       These were derived from the sheet colors; tweak freely.
+
+   TIP: dark mode is switched by the attribute  <html data-theme="dark">.
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. COLOR PALETTE : LIGHT THEME  (default)
+   ========================================================================== */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* --- Surfaces ------------------------------------------------------- */
+  --bg:              #FAF7F2;  /* Ground / Paper : page background          */
+  --bg-alt:          #F0EAE0;  /* secondary paper : table headers, hovers   */
+  --surface:         #FFFFFF;  /* cards, sidebar, topbar, inputs            */
+  --surface-raised:  #FFFFFF;  /* dropdowns, modals                         */
+  --border:          #E4DCCD;  /* default borders                           */
+  --border-strong:   #CFC4B0;  /* input borders, dividers that need weight  */
+
+  /* --- Text ----------------------------------------------------------- */
+  --text:            #1C1B18;  /* main text (Ink)                           */
+  --text-muted:      #6B665C;  /* secondary text                            */
+  --text-faint:      #968F82;  /* placeholders, hints                       */
+
+  /* --- Primary : Forest Ink (main actions) ----------------------------- */
+  --primary:         #1E4D3B;  /* buttons, active nav item                  */
+  --primary-hover:   #173D2E;  /* button hover                              */
+  --primary-soft:    #E3EDE7;  /* tinted backgrounds (active nav, badges)   */
+  --primary-text:    #1E4D3B;  /* links and text that sits on the page bg   */
+  --on-primary:      #FFFFFF;  /* text on primary buttons                   */
+
+  /* --- Accent : Terracotta -------------------------------------------- */
+  --accent:          #C86D3B;
+  --accent-soft:     #F6E5DA;
+  --on-accent:       #FFFFFF;
+
+  /* --- Status colors -------------------------------------------------- */
+  --warning:         #D97706;  /* Status Due  (preparing, due soon)         */
+  --warning-soft:    #FCEBD0;
+  --danger:          #B91C1C;  /* Status Late (unpaid, overdue, errors)     */
+  --danger-soft:     #F9DEDE;
+  --success:         #2F7D5B;  /* received, paid                            */
+  --success-soft:    #DDF0E6;
+  --info:            #2F6690;  /* sent / in transit                         */
+  --info-soft:       #DCE9F4;
+
+  /* --- Effects -------------------------------------------------------- */
+  --focus-ring:      rgba(30, 77, 59, 0.35);
+  --shadow-sm:       0 1px 2px rgba(28, 27, 24, 0.06);
+  --shadow-md:       0 4px 16px rgba(28, 27, 24, 0.08);
+  --overlay:         rgba(28, 27, 24, 0.45);  /* behind modal / mobile menu  */
+}
+
+
+/* ==========================================================================
+   2. COLOR PALETTE : DARK THEME
+   Same token names as above; only the values change.
+   ========================================================================== */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* --- Surfaces ------------------------------------------------------- */
+  --bg:              #121412;  /* Ground / Charcoal                         */
+  --bg-alt:          #171A18;
+  --surface:         #1C201D;  /* secondary charcoal                        */
+  --surface-raised:  #232824;
+  --border:          #2C322D;
+  --border-strong:   #3A423B;
+
+  /* --- Text ----------------------------------------------------------- */
+  --text:            #F2EFE9;
+  --text-muted:      #A9ADA5;
+  --text-faint:      #7E837B;
+
+  /* --- Primary : Emerald ---------------------------------------------- */
+  --primary:         #348567;
+  --primary-hover:   #3E9A78;
+  --primary-soft:    #1F3A30;
+  --primary-text:    #5CC39B;  /* lighter so links stay readable on dark    */
+  --on-primary:      #0E1210;
+
+  /* --- Accent : Terracotta -------------------------------------------- */
+  --accent:          #E08352;
+  --accent-soft:     #3A2A20;
+  --on-accent:       #121412;
+
+  /* --- Status colors -------------------------------------------------- */
+  --warning:         #FBBF24;
+  --warning-soft:    #3A3014;
+  --danger:          #F87171;
+  --danger-soft:     #3D1F1F;
+  --success:         #4FB58A;
+  --success-soft:    #1B3A2D;
+  --info:            #7FB0E0;
+  --info-soft:       #1E2E3F;
+
+  /* --- Effects -------------------------------------------------------- */
+  --focus-ring:      rgba(92, 195, 155, 0.40);
+  --shadow-sm:       0 1px 2px rgba(0, 0, 0, 0.40);
+  --shadow-md:       0 6px 20px rgba(0, 0, 0, 0.45);
+  --overlay:         rgba(0, 0, 0, 0.60);
+}
+
+
+/* ==========================================================================
+   3. NON-COLOR TOKENS
+   ========================================================================== */
+:root {
+  /* Fonts. English uses Inter + Fraunces (headings); Arabic switches to
+     Cairo automatically (see the html[lang="ar"] rule). Fonts are loaded in
+     resources/views/partials/head.blade.php. */
+  --font-body:       'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display:    'Fraunces', Georgia, serif;
+  --font-mono:       ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --radius-sm:       8px;
+  --radius:          12px;
+  --radius-lg:       16px;
+
+  --sidebar-w:       260px;
+  --topbar-h:        64px;
+  --content-max:     1200px;
+
+  --transition:      150ms ease;
+}
+
+/* Arabic typography : swapped automatically when <html lang="ar"> */
+html[lang="ar"] {
+  --font-body:       'Cairo', 'Tajawal', system-ui, sans-serif;
+  --font-display:    'Cairo', 'Tajawal', system-ui, sans-serif;
+}
+
+
+/* ==========================================================================
+   4. BASE / RESET
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.55;
+  transition: background var(--transition), color var(--transition);
+}
+
+h1, h2, h3, h4 {
+  margin: 0 0 .5em;
+  font-family: var(--font-display);
+  line-height: 1.25;
+  color: var(--text);
+}
+h1 { font-size: 1.6rem; }
+h2 { font-size: 1.25rem; }
+h3 { font-size: 1.05rem; }
+p  { margin: 0 0 1em; }
+
+a { color: var(--primary-text); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+img { max-width: 100%; display: block; }
+
+button, input, select, textarea { font: inherit; color: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+[hidden] { display: none !important; }
+
+.muted  { color: var(--text-muted); }
+.faint  { color: var(--text-faint); }
+.mono   { font-family: var(--font-mono); font-size: .9em; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* Material Symbols (icon font). Usage:
+   <span class="material-symbols-outlined">home</span> */
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 22px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  vertical-align: middle;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: 'liga';
+  user-select: none;
+}
+.icon-sm { font-size: 18px; }
+.icon-lg { font-size: 28px; }
+
+
+/* ==========================================================================
+   5. LAYOUT
+   ========================================================================== */
+.app-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+}
+
+/* ---- Sidebar ---------------------------------------------------------- */
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border-inline-end: 1px solid var(--border);
+  padding: 20px 14px;
+  z-index: 40;
+}
+.brand {
+  display: flex; align-items: center; gap: 10px;
+  padding: 4px 10px 20px;
+  font-family: var(--font-display);
+  font-size: 1.2rem; font-weight: 700;
+  color: var(--text);
+}
+.brand:hover { text-decoration: none; }
+.brand-mark {
+  width: 36px; height: 36px; border-radius: 10px;
+  display: grid; place-items: center;
+  background: var(--primary); color: var(--on-primary);
+}
+.role-tag {
+  margin: 0 10px 14px;
+  font-size: .72rem; font-weight: 700; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--text-faint);
+}
+.nav { display: flex; flex-direction: column; gap: 4px; }
+.nav-link {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-weight: 500;
+  transition: background var(--transition), color var(--transition);
+}
+.nav-link:hover { background: var(--bg-alt); color: var(--text); text-decoration: none; }
+.nav-link.is-active { background: var(--primary-soft); color: var(--primary-text); font-weight: 600; }
+.sidebar-footer { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border); }
+
+/* ---- Main column / topbar -------------------------------------------- */
+.main { min-width: 0; display: flex; flex-direction: column; }
+
+.topbar {
+  position: sticky; top: 0; z-index: 30;
+  height: var(--topbar-h);
+  display: flex; align-items: center; gap: 10px;
+  padding: 0 24px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-title { font-size: 1.15rem; margin: 0; }
+.topbar-spacer { flex: 1; }
+.menu-toggle { display: none; }
+
+.content {
+  width: 100%;
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding: 28px 24px 56px;
+}
+.page-header {
+  display: flex; flex-wrap: wrap; align-items: flex-end;
+  justify-content: space-between; gap: 12px;
+  margin-bottom: 22px;
+}
+.page-header h2 { margin: 0; font-size: 1.5rem; }
+.page-header p  { margin: 4px 0 0; color: var(--text-muted); }
+
+.backdrop {
+  position: fixed; inset: 0; background: var(--overlay); z-index: 35;
+  opacity: 0; pointer-events: none; transition: opacity var(--transition);
+}
+
+/* ---- Auth (sign-in) layout ------------------------------------------- */
+.auth-shell {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+}
+.auth-top { display: flex; justify-content: flex-end; gap: 8px; padding: 16px 20px; }
+.auth-body { flex: 1; display: grid; place-items: center; padding: 20px; }
+.auth-card {
+  width: 100%; max-width: 420px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 32px;
+}
+.auth-card .brand { justify-content: center; padding-bottom: 8px; }
+.auth-card h1 { text-align: center; margin-bottom: 4px; }
+.auth-card .subtitle { text-align: center; color: var(--text-muted); margin-bottom: 24px; }
+
+
+/* ==========================================================================
+   6. COMPONENTS
+   ========================================================================== */
+
+/* ---- Buttons ---------------------------------------------------------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 9px 16px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent; color: var(--text);
+  font-weight: 600; font-size: .92rem;
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition), color var(--transition);
+}
+.btn:hover { text-decoration: none; }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+.btn-primary { background: var(--primary); color: var(--on-primary); }
+.btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+.btn-accent  { background: var(--accent); color: var(--on-accent); }
+.btn-accent:hover:not(:disabled) { filter: brightness(1.08); }
+.btn-outline { border-color: var(--border-strong); background: var(--surface); }
+.btn-outline:hover:not(:disabled) { background: var(--bg-alt); }
+.btn-ghost   { color: var(--text-muted); }
+.btn-ghost:hover:not(:disabled) { background: var(--bg-alt); color: var(--text); }
+.btn-danger  { background: var(--danger-soft); color: var(--danger); }
+.btn-danger:hover:not(:disabled) { filter: brightness(.96); }
+.btn-sm   { padding: 6px 10px; font-size: .84rem; }
+.btn-block { width: 100%; }
+.btn-icon { padding: 8px; border-radius: 50%; }
+
+/* ---- Cards ------------------------------------------------------------ */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+.card-header {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 16px 20px; border-bottom: 1px solid var(--border);
+}
+.card-header h3 { margin: 0; }
+.card-body { padding: 20px; }
+
+.grid { display: grid; gap: 16px; }
+.grid-stats { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); margin-bottom: 24px; }
+.grid-2 { grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+
+/* ---- Stat tiles ------------------------------------------------------- */
+.stat { display: flex; align-items: center; gap: 14px; padding: 18px 20px; }
+.stat-icon {
+  width: 46px; height: 46px; border-radius: 12px;
+  display: grid; place-items: center;
+  background: var(--primary-soft); color: var(--primary-text);
+}
+.stat-icon.is-accent  { background: var(--accent-soft);  color: var(--accent); }
+.stat-icon.is-warning { background: var(--warning-soft); color: var(--warning); }
+.stat-icon.is-danger  { background: var(--danger-soft);  color: var(--danger); }
+.stat-value { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; line-height: 1.1; }
+.stat-label { color: var(--text-muted); font-size: .85rem; }
+
+/* ---- Forms ------------------------------------------------------------ */
+.form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+.form-grid  { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 16px; }
+.form-grid .span-all { grid-column: 1 / -1; }
+.label { font-weight: 600; font-size: .88rem; }
+.hint  { color: var(--text-faint); font-size: .8rem; }
+
+.input, .select, .textarea {
+  width: 100%;
+  padding: 10px 12px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+.input::placeholder, .textarea::placeholder { color: var(--text-faint); }
+.input:focus, .select:focus, .textarea:focus {
+  outline: none; border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+.textarea { min-height: 110px; resize: vertical; }
+.select-sm { padding: 6px 28px 6px 10px; width: auto; font-size: .85rem; }
+.input-icon { position: relative; }
+.input-icon .material-symbols-outlined {
+  position: absolute; inset-inline-start: 12px; top: 50%; transform: translateY(-50%);
+  color: var(--text-faint); pointer-events: none;
+}
+.input-icon .input { padding-inline-start: 42px; }
+.form-error { color: var(--danger); font-size: .88rem; min-height: 1.2em; margin-bottom: 8px; }
+
+/* ---- Toolbar (search + filters above lists) -------------------------- */
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; }
+.toolbar .input-icon { flex: 1 1 260px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.chip {
+  padding: 6px 14px; border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface); color: var(--text-muted);
+  font-size: .86rem; font-weight: 600; cursor: pointer;
+  transition: all var(--transition);
+}
+.chip:hover { background: var(--bg-alt); }
+.chip.is-active { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+
+/* ---- Tables ----------------------------------------------------------- */
+.table-wrap { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.table th, .table td {
+  padding: 12px 16px; text-align: start; vertical-align: middle;
+  border-bottom: 1px solid var(--border);
+}
+.table th {
+  background: var(--bg-alt); color: var(--text-muted);
+  font-size: .76rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+  white-space: nowrap;
+}
+.table tbody tr:hover { background: var(--bg-alt); }
+.table tbody tr:last-child td { border-bottom: 0; }
+.cell-sub { display: block; color: var(--text-muted); font-size: .8rem; }
+.cell-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* ---- Badges (status pills) ------------------------------------------- */
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 10px; border-radius: 999px;
+  font-size: .76rem; font-weight: 700; white-space: nowrap;
+  background: var(--bg-alt); color: var(--text-muted);
+}
+.badge-primary { background: var(--primary-soft); color: var(--primary-text); }
+.badge-accent  { background: var(--accent-soft);  color: var(--accent); }
+.badge-success { background: var(--success-soft); color: var(--success); }
+.badge-warning { background: var(--warning-soft); color: var(--warning); }
+.badge-danger  { background: var(--danger-soft);  color: var(--danger); }
+.badge-info    { background: var(--info-soft);    color: var(--info); }
+
+/* ---- Book cards (browse grid) ---------------------------------------- */
+.book-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; }
+.book-card {
+  display: flex; flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+.book-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.book-cover {
+  position: relative; aspect-ratio: 4 / 3;
+  display: grid; place-items: center;
+  background: var(--primary-soft); color: var(--primary-text);
+}
+.book-cover img { width: 100%; height: 100%; object-fit: cover; }
+.book-cover .fav-btn { position: absolute; inset-block-start: 8px; inset-inline-end: 8px; background: var(--surface); box-shadow: var(--shadow-sm); }
+.fav-btn.is-fav { color: var(--danger); }
+.book-info { padding: 14px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.book-title { font-weight: 700; color: var(--text); line-height: 1.3; }
+.book-title:hover { text-decoration: none; color: var(--primary-text); }
+.book-meta { color: var(--text-muted); font-size: .84rem; }
+.book-foot { margin-top: auto; padding-top: 10px; display: flex; align-items: center; justify-content: space-between; }
+.price { font-weight: 700; }
+
+/* ---- Book details ----------------------------------------------------- */
+.details { display: grid; grid-template-columns: minmax(220px, 320px) 1fr; gap: 28px; }
+.details .book-cover { border-radius: var(--radius); aspect-ratio: 3 / 4; }
+.details-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 16px 0; }
+.details-meta dt { color: var(--text-faint); font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; }
+.details-meta dd { margin: 2px 0 0; font-weight: 600; }
+
+/* ---- Empty state / loading ------------------------------------------- */
+.empty { text-align: center; padding: 40px 20px; color: var(--text-muted); }
+.empty .material-symbols-outlined { font-size: 44px; color: var(--text-faint); margin-bottom: 8px; display: block; }
+.notice {
+  display: flex; gap: 10px; align-items: flex-start;
+  padding: 12px 14px; margin-bottom: 18px;
+  border-radius: var(--radius-sm);
+  background: var(--info-soft); color: var(--info);
+  font-size: .88rem;
+}
+
+/* ---- Dropdown (notifications) ---------------------------------------- */
+.dropdown { position: relative; }
+.dropdown-panel {
+  position: absolute; inset-inline-end: 0; top: calc(100% + 8px);
+  width: 340px; max-width: 90vw; max-height: 420px; overflow-y: auto;
+  background: var(--surface-raised);
+  border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow-md); z-index: 60;
+}
+.dropdown-head { padding: 12px 16px; font-weight: 700; border-bottom: 1px solid var(--border); }
+.notif-item { padding: 12px 16px; border-bottom: 1px solid var(--border); }
+.notif-item:last-child { border-bottom: 0; }
+.notif-item.is-unread { background: var(--primary-soft); }
+.notif-item strong { display: block; }
+.notif-item small { color: var(--text-muted); }
+.notif-dot {
+  position: absolute; inset-block-start: 4px; inset-inline-end: 4px;
+  min-width: 17px; height: 17px; padding: 0 4px;
+  border-radius: 999px; background: var(--accent); color: var(--on-accent);
+  font-size: .66rem; font-weight: 700; display: grid; place-items: center;
+}
+
+/* ---- Toasts ----------------------------------------------------------- */
+.toast-stack {
+  position: fixed; inset-block-end: 20px; inset-inline-end: 20px;
+  display: flex; flex-direction: column; gap: 8px; z-index: 100;
+}
+.toast {
+  display: flex; align-items: center; gap: 10px;
+  min-width: 240px; max-width: 380px;
+  padding: 12px 16px;
+  background: var(--surface-raised); color: var(--text);
+  border: 1px solid var(--border); border-inline-start: 4px solid var(--info);
+  border-radius: var(--radius-sm); box-shadow: var(--shadow-md);
+  font-size: .9rem;
+}
+.toast.is-success { border-inline-start-color: var(--success); }
+.toast.is-error   { border-inline-start-color: var(--danger); }
+.toast.is-warning { border-inline-start-color: var(--warning); }
+
+/* ---- Order cart rows (user new-order page) --------------------------- */
+.cart-row {
+  display: grid; grid-template-columns: 1fr auto auto; gap: 14px; align-items: center;
+  padding: 14px 20px; border-bottom: 1px solid var(--border);
+}
+.cart-row:last-child { border-bottom: 0; }
+.cart-row .input { width: 170px; }
+
+
+/* ==========================================================================
+   7. REPORTS CHART  (pure CSS bars, colored by theme tokens)
+   ========================================================================== */
+.chart {
+  display: flex; align-items: flex-end; gap: 10px;
+  height: 220px; padding: 10px 4px 0;
+  border-bottom: 1px solid var(--border-strong);
+  overflow-x: auto;
+}
+.chart-col { flex: 1 0 36px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+.chart-bar {
+  width: 100%; max-width: 44px; min-height: 3px;
+  background: var(--primary);
+  border-radius: 6px 6px 0 0;
+  transition: filter var(--transition);
+}
+.chart-col:hover .chart-bar { filter: brightness(1.15); }
+.chart-bar.is-accent { background: var(--accent); }
+.chart-val   { font-size: .74rem; font-weight: 700; margin-bottom: 4px; }
+.chart-labels { display: flex; gap: 10px; padding: 6px 4px 0; }
+.chart-labels span { flex: 1 0 36px; text-align: center; font-size: .72rem; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+
+/* ==========================================================================
+   8. RTL ADJUSTMENTS
+   Most of the layout uses logical properties (inline-start / inline-end), so
+   it flips by itself when <html dir="rtl">. Only the cases below need help.
+   ========================================================================== */
+
+/* Mirror icons that point in a direction (arrows, chevrons).
+   Usage: <span class="material-symbols-outlined icon-flip">arrow_forward</span> */
+[dir="rtl"] .icon-flip { transform: scaleX(-1); }
+
+/* Numbers, phone numbers and codes stay left-to-right inside Arabic text */
+[dir="rtl"] .ltr, .ltr { unicode-bidi: isolate; }
+[dir="rtl"] input[type="tel"],
+[dir="rtl"] input[type="number"],
+[dir="rtl"] input[type="date"] { text-align: end; }
+
+/* Select arrow padding follows the reading direction */
+[dir="rtl"] .select-sm { padding: 6px 10px 6px 28px; }
+
+
+/* ==========================================================================
+   9. RESPONSIVE
+   ========================================================================== */
+@media (max-width: 960px) {
+  .app-shell { grid-template-columns: minmax(0, 1fr); }
+
+  /* Sidebar becomes an off-canvas drawer */
+  .sidebar {
+    position: fixed; inset-block: 0; inset-inline-start: 0;
+    width: var(--sidebar-w); transform: translateX(-100%);
+    transition: transform 200ms ease;
+  }
+  [dir="rtl"] .sidebar { transform: translateX(100%); }
+  body.sidebar-open .sidebar { transform: none; }
+  body.sidebar-open .backdrop { opacity: 1; pointer-events: auto; }
+  .menu-toggle { display: inline-flex; }
+  .details { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 560px) {
+  .topbar { padding: 0 14px; }
+  .content { padding: 20px 14px 48px; }
+  .cart-row { grid-template-columns: 1fr; }
+  .cart-row .input { width: 100%; }
+  .auth-card { padding: 24px 20px; }
+  .btn .btn-label-hide-sm { display: none; }
+}
