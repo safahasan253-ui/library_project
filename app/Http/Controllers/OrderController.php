@@ -7,6 +7,7 @@ use App\Models\Book;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use App\Notifications\NewOrderNotification;
+use App\Models\OrderItem;
 class OrderController extends Controller
 {
 
@@ -70,6 +71,7 @@ foreach ($requestedQuantities as $bookId => $quantity) {
     }
 
 });
+    });
 }
 
 
@@ -160,6 +162,52 @@ public function updatePaymentStatus(Request $request, $id)
         'message' => 'تم تحديث حالة الدفع بنجاح',
         'order' => $order
     ]);
+}
+
+public function returnBook($id)
+{
+    return DB::transaction(function () use ($id) {
+
+        $item = OrderItem::where('id', $id)
+            ->lockForUpdate()
+            ->firstOrFail();
+
+        $order = Order::where('id', $item->order_id)
+            ->lockForUpdate()
+            ->firstOrFail();
+
+        // The order must be received first
+        if ($order->status !== 'received') {
+            return response()->json([
+                'message' => 'لا يمكن إرجاع الكتاب قبل استلام الطلب'
+            ], 422);
+        }
+
+        // Prevent returning the same item twice
+        if ($item->returned_at !== null) {
+            return response()->json([
+                'message' => 'تم إرجاع هذا الكتاب مسبقاً'
+            ], 422);
+        }
+
+        $book = Book::where('id', $item->book_id)
+            ->lockForUpdate()
+            ->firstOrFail();
+
+        // Restore the book quantity
+        $book->increment('quantity', $item->quantity);
+
+        // Record return date and time
+        $item->update([
+            'returned_at' => now()
+        ]);
+
+        return response()->json([
+            'message' => 'تم تأكيد إرجاع الكتاب بنجاح',
+            'item' => $item->fresh('book'),
+            'book_quantity' => $book->fresh()->quantity
+        ]);
+    });
 }
 
 public function reports(Request $request)

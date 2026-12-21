@@ -124,6 +124,12 @@ public function login(Request $request)
             'message' => 'Invalid phone number or password.',
         ], 401);
     }
+    if (!$user->is_active) {
+    return response()->json([
+        'status' => false,
+        'message' => 'Your account has been deactivated.',
+    ], 403);
+}
 
     // 4. التأكد من أن البريد الإلكتروني مؤكد
     if ($user->email_verified_at === null) {

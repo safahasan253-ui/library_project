@@ -12,12 +12,14 @@ class OrderItem extends Model
         'book_id',
         'quantity',
         'return_date',
+        'returned_at',
     ];
 
     protected function casts(): array
     {
         return [
             'return_date' => 'date',
+            'returned_at' => 'datetime',
         ];
     }
 

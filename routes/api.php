@@ -9,6 +9,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\UserController;
 
 // Register and Login
 Route::post('/register', [AuthController::class, 'register']);
@@ -96,6 +97,11 @@ Route::middleware(['auth:sanctum', 'role:owner'])->group(function () {
 
     // View reports
     Route::get('/orders/reports', [OrderController::class, 'reports']);
+    // Confirm book return
+Route::put('/order-items/{id}/return', [OrderController::class, 'returnBook']);
+Route::get('/users', [UserController::class, 'index']);
+
+Route::patch('/users/{id}', [UserController::class, 'toggle']);
 
 });
 Route::middleware('auth:sanctum')->group(function () {
